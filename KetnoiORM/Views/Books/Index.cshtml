@@ -1,0 +1,127 @@
+@model List<KetnoiORM.Models.Book>
+
+@{
+    ViewData["Title"] = "Danh Sách Sách";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-3">📚 Quản Lý Sách</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-controller="Books" asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Thêm Sách Mới
+            </a>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <strong>Kết quả tìm kiếm:</strong> "@ViewBag.SearchTerm"
+            <a asp-controller="Books" asp-action="Index" class="btn-close"></a>
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Tìm kiếm -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" asp-controller="Books" asp-action="Index" class="row g-3">
+                <div class="col-md-8">
+                    <input type="text" name="searchTerm" class="form-control" placeholder="Tìm kiếm theo tên sách hoặc tác giả..."
+                           value="@ViewBag.SearchTerm" />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-outline-primary w-100">🔍 Tìm Kiếm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên Sách</th>
+                        <th>Tác Giả</th>
+                        <th>Nhà Xuất Bản</th>
+                        <th>Năm</th>
+                        <th>Giá (VND)</th>
+                        <th>Số Lượng</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-secondary">@book.BookId</span>
+                            </td>
+                            <td>
+                                <strong>@book.Title</strong>
+                            </td>
+                            <td>@book.Author</td>
+                            <td>@book.Publisher</td>
+                            <td>@book.PublishedYear</td>
+                            <td>
+                                <span class="badge bg-success">@book.Price.ToString("N0")</span>
+                            </td>
+                            <td>
+                                @if (book.Quantity > 0)
+                                {
+                                    <span class="badge bg-info">@book.Quantity</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Hết</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-controller="Books" asp-action="Details" asp-route-id="@book.BookId" 
+                                   class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-controller="Books" asp-action="Edit" asp-route-id="@book.BookId" 
+                                   class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-controller="Books" asp-action="Delete" asp-route-id="@book.BookId" 
+                                   class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <h5>Không có sách nào</h5>
+            <p>Hãy thêm sách mới bằng cách click nút "Thêm Sách Mới" ở trên.</p>
+        </div>
+    }
+</div>

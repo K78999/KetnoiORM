@@ -1,0 +1,141 @@
+@model KetnoiORM.Models.Book
+
+@{
+    ViewData["Title"] = $"Chi Tiết - {Model.Title}";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">📖 Chi Tiết Sách</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>ID Sách:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <span class="badge bg-secondary">@Model.BookId</span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Tên Sách:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <h5>@Model.Title</h5>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Tác Giả:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Author
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Nhà Xuất Bản:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Publisher
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Năm Xuất Bản:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.PublishedYear
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Giá:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <span class="badge bg-success">@Model.Price.ToString("N0") VND</span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Số Lượng Tồn:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @if (Model.Quantity > 0)
+                            {
+                                <span class="badge bg-info">@Model.Quantity</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Hết Hàng</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Số Trang:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @(Model.PageCount.HasValue ? Model.PageCount.Value.ToString() : "Chưa cập nhật")
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>ISBN:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @(string.IsNullOrEmpty(Model.ISBN) ? "Chưa cập nhật" : Model.ISBN)
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <strong>Mô Tả:</strong>
+                            </div>
+                            <div class="col-md-8">
+                                <p>@Model.Description</p>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Ngày Tạo:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.CreatedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-controller="Books" asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Quay Lại
+                        </a>
+                        <a asp-controller="Books" asp-action="Edit" asp-route-id="@Model.BookId" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Chỉnh Sửa
+                        </a>
+                        <a asp-controller="Books" asp-action="Delete" asp-route-id="@Model.BookId" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Xóa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

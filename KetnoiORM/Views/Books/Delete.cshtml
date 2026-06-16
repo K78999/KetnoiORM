@@ -1,0 +1,81 @@
+@model KetnoiORM.Models.Book
+
+@{
+    ViewData["Title"] = "Xóa Sách";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">⚠️ Xác Nhận Xóa Sách</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        <h5>Bạn có chắc muốn xóa sách này không?</h5>
+                        <p>Hành động này không thể hoàn tác.</p>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Tên Sách:</strong>
+                        </div>
+                        <div class="col-md-6">
+                            @Model.Title
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Tác Giả:</strong>
+                        </div>
+                        <div class="col-md-6">
+                            @Model.Author
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Nhà Xuất Bản:</strong>
+                        </div>
+                        <div class="col-md-6">
+                            @Model.Publisher
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Giá:</strong>
+                        </div>
+                        <div class="col-md-6">
+                            @Model.Price.ToString("N0") VND
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Số Lượng:</strong>
+                        </div>
+                        <div class="col-md-6">
+                            @Model.Quantity
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <form asp-controller="Books" asp-action="DeleteConfirmed" asp-route-id="@Model.BookId" method="post">
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-controller="Books" asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-x-lg"></i> Hủy
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Xóa Sách
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

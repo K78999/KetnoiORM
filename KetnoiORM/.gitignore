@@ -1,0 +1,50 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+
+# Visual Studio artifacts
+.vs/
+*.sln.docstates
+*.user
+*.userosscache
+*.sln.GUIDPartition
+
+# Visual Code
+.vscode/
+*.code-workspace
+
+# My SQL
+*.db
+*.db-shm
+*.db-wal
+
+# Rider
+.idea/
+*.sln.iml
+
+# User-specific files
+*.rsuser
+*.suo
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# IDE
+.tools/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# npm
+node_modules/
